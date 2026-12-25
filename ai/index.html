@@ -101,6 +101,7 @@ input:focus,select:focus,textarea:focus{outline:0;border-color:var(--hot)}textar
 
 <section id="clients" hidden>
  <div class="head"><h2>Клиенты</h2><button class="btn hot" type="button" data-a="client">Добавить</button></div>
+ <div class="kp" id="cK" style="margin:0 0 14px"></div>
  <div class="chips" id="cF"></div>
  <div style="margin-top:12px"><input id="cQ" type="search" placeholder="Компания, имя или инструмент" aria-label="Поиск"></div>
  <div class="cards" id="cL"></div>
@@ -171,6 +172,7 @@ function sheet(title,html,{ok='Сохранить',no=1}={}){back=document.activ
 function shut(v,quiet){if(!done)return;$('veil').classList.remove('on');document.body.style.overflow='';document.activeElement?.blur?.();if(!quiet)play('close');const d=done;done=null;back?.focus?.({preventScroll:true});d(v)}
 $('veil').addEventListener('click',e=>{if(e.target===$('veil')||e.target.closest('[data-x]'))shut(null)});
 addEventListener('keydown',e=>{if(e.key==='Escape')shut(null)});
+$('sheet').addEventListener('click',e=>{if(e.target.closest('[data-full]')){const p=$('i_price');if(num(p.value))$('i_paid').value=p.value;else{toast('Сначала впиши цену настройки');p.focus()}}});
 $('sheet').addEventListener('submit',e=>{e.preventDefault();const f=new FormData(e.target),o={};for(const[k,v]of f)if(k!=='tools')o[k]=String(v).trim();o.tools=f.getAll('tools');shut(o,1)});
 let sy=null;$('sheet').addEventListener('touchstart',e=>{sy=$('sheet').scrollTop<=0&&!e.target.closest('input,textarea,select')?e.touches[0].clientY:null},{passive:true});
 $('sheet').addEventListener('touchmove',e=>{if(sy===null)return;const d=e.touches[0].clientY-sy;$('sheet').style.transition='none';$('sheet').style.transform=d>0?`translateY(${d}px)`:''},{passive:true});
@@ -203,10 +205,12 @@ function render(){
  $('hD').innerHTML=debt.map(c=>`<button type="button" class="row" data-a="open" data-id="${esc(c.id)}"><span class="dot" aria-hidden="true">${esc(c.company[0])}</span><div>${esc(c.company)}<small>${[setupOwed(c)?'настройка '+rub(setupOwed(c)):'',subOwed(c)?`подписка, месяцев: ${unpaid(c).length}`:''].filter(Boolean).join(' · ')}</small></div><b class="v warn">${rub(owed(c))}</b></button>`).join('')||none(clients.length?'Никто не должен':'Добавь первого клиента: нажми оранжевый плюс внизу');
  $('hL').innerHTML=ops.slice(0,5).map(opRow).join('')||none('Здесь появятся доходы и расходы');
 
+ const fromCl=ops.filter(o=>o.type==='in'&&(o.kind==='setup'||o.kind==='sub'));
+ $('cK').innerHTML=kp([['Заработал всего',rub(sum(fromCl,o=>o.sum)),'mint'],['За этот месяц',rub(sum(fromCl.filter(o=>o.date.startsWith(m)),o=>o.sum))]]);
  const q=$('cQ').value.trim().toLowerCase();
  $('cF').innerHTML=[['all','Все'],...Object.entries(STAT)].map(([k,l])=>`<button type="button" class="chip" data-f="${k}" aria-pressed="${k===filter}">${l}</button>`).join('');
  const cl=clients.filter(c=>(filter==='all'||c.status===filter)&&[c.company,c.contact,c.what,...c.tools].join(' ').toLowerCase().includes(q));
- $('cL').innerHTML=cl.map(c=>`<button type="button" class="card" data-a="open" data-id="${esc(c.id)}"><span class="tag ${c.status}">${STAT[c.status]}</span><h3>${esc(c.company)}</h3><span>${esc(c.what)}</span><span class="tl">${c.tools.map(t=>`<span>${esc(t)}</span>`).join('')}</span><span class="money">${c.price?`<span>${rub(c.price)}</span>`:''}${c.monthly?`<span>${rub(c.monthly)} в месяц</span>`:''}${owed(c)?`<span class="warn">должны ${rub(owed(c))}</span>`:''}</span></button>`).join('')||none(clients.length?'Никого не нашлось':'Клиентов пока нет. Нажми «Добавить».');
+ $('cL').innerHTML=cl.map(c=>`<button type="button" class="card" data-a="open" data-id="${esc(c.id)}"><span class="tag ${c.status}">${STAT[c.status]}</span><h3>${esc(c.company)}</h3><span>${esc(c.what)}</span><span class="tl">${c.tools.map(t=>`<span>${esc(t)}</span>`).join('')}</span><span class="money">${c.price?`<span>${rub(c.price)}</span>`:''}${c.monthly?`<span>${rub(c.monthly)} в месяц</span>`:''}${got(c)?`<span style="color:var(--mintink)">заплатили ${rub(got(c))}</span>`:''}${owed(c)?`<span class="warn">должны ${rub(owed(c))}</span>`:''}</span></button>`).join('')||none(clients.length?'Никого не нашлось':'Клиентов пока нет. Нажми «Добавить».');
 
  const ml=all?ops:ops.filter(o=>o.date.startsWith(month)),k=tot(ml);
  $('mN').hidden=all;$('mAll').setAttribute('aria-pressed',all);$('mT').textContent=mName(month);
@@ -241,10 +245,12 @@ const act={
  async client(id){const c=C(id)||{company:'',contact:'',phone:'',what:'',tools:[],price:'',monthly:'',start:today(),status:'work',note:''},own=c.tools.filter(t=>!TOOLS.includes(t));
   const r=await sheet(id?'Изменить клиента':'Новый клиент',F('company','Компания',c.company,'required maxlength="60" placeholder="Например, магазин «Маяк»"')+`<div class="f"><label for="i_what">Что настроил</label><textarea id="i_what" name="what" required maxlength="400" placeholder="Например, учёт продаж и бот для заказов">${esc(c.what)}</textarea></div>`
    +`<p class="lab">Через что</p><div class="pick">${TOOLS.map(t=>`<label class="tool"><input type="checkbox" name="tools" value="${t}" ${c.tools.includes(t)?'checked':''}><span>${t}</span></label>`).join('')}</div>`+F('own','Другое, через запятую',own.join(', '),'maxlength="120"')
-   +'<div class="g2">'+F('price','Настройка, ₽',c.price||'',MON+' placeholder="0"')+F('monthly','В месяц, ₽',c.monthly||'',MON+' placeholder="0"')+'</div>'+F('start','Подписка идёт с',okD(c.start)?c.start:today(),'type="date" required')+SEL('status','Статус',Object.entries(STAT),c.status)
+   +'<div class="g2">'+F('price','Настройка, ₽',c.price||'',MON+' placeholder="0"')+F('monthly','В месяц, ₽',c.monthly||'',MON+' placeholder="0"')+'</div>'+(id?'':'<div class="g2">'+F('paid','Уже заплатил, ₽','',MON+' placeholder="0"')+'<div class="f"><button type="button" class="btn soft wide" data-full style="min-height:54px;font-size:16px;border-radius:18px;padding:0 10px">Заплатил всё</button></div></div><div class="pick f"><label class="tool"><input type="checkbox" name="first" value="1"><span>Первый месяц подписки оплачен</span></label></div><p class="hint f">Эти деньги сами попадут в доход.</p>')+F('start','Подписка идёт с',okD(c.start)?c.start:today(),'type="date" required')+SEL('status','Статус',Object.entries(STAT),c.status)
    +'<div class="g2">'+F('contact','С кем говорю',c.contact,'maxlength="60"')+F('phone','Телефон',c.phone,'type="tel" maxlength="30"')+'</div>'+F('note','Заметка',c.note,'maxlength="200"'),{ok:id?'Сохранить':'Добавить клиента'});if(!r||!r.company)return;
   const d={company:r.company,what:r.what,tools:[...new Set([...r.tools,...r.own.split(',').map(t=>t.trim().slice(0,30)).filter(Boolean)])],price:num(r.price),monthly:num(r.monthly),start:day(r.start),status:r.status,contact:r.contact,phone:r.phone,note:r.note,end:r.status==='stop'?(okD(c.end)?c.end:today()):''};
-  save(()=>id?db.doc('aiClients/'+id).update(d):db.collection('aiClients').doc().set({...d,created:Date.now()}),id?'Сохранено':'Новый клиент: '+d.company,id?'ok':'win')},
+  if(id)return save(()=>db.doc('aiClients/'+id).update(d),'Сохранено');
+  const paid=num(r.paid),first=r.first&&d.monthly?d.monthly:0,n=db.collection('aiClients').doc();if(!d.price&&paid)d.price=paid;
+  save(()=>{n.set({...d,created:Date.now()});const o={client:n.id,clientName:d.company};if(paid>0)op({...o,sum:paid,kind:'setup'});if(first)op({...o,sum:first,kind:'sub',month:d.start.slice(0,7)})},paid+first?`${d.company}: +${rub(paid+first)} в доход`:'Новый клиент: '+d.company,'win')},
  async open(id){const c=C(id),h=ops.filter(o=>o.client===id);
   const w=sheet(c.company,`<span class="tag ${c.status}" style="display:inline-block;background-color:${c.status==='talk'||c.status==='stop'?'var(--soft)':''}">${STAT[c.status]}</span><p style="margin:12px 0">${esc(c.what)}</p><div class="tl">${c.tools.map(t=>`<span>${esc(t)}</span>`).join('')}</div>
    <div class="kp" style="grid-template-columns:1fr 1fr;margin:16px 0">${kp([['Настройка',rub(c.price)],['В месяц',rub(c.monthly)],['Заплатили всего',rub(got(c)),'mint'],['Должны',rub(owed(c))]])}</div>${[c.contact,c.phone,c.note].filter(Boolean).map(x=>`<p class="hint">${esc(x)}</p>`).join('')}
