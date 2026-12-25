@@ -1,0 +1,36 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function owner() { return request.auth != null && request.auth.uid == 'Mf3DXdIJcebLezaw7bxqBr4rxWK2'; }
+    function member() { return /databases/$(database)/documents/members/$(request.auth.uid); }
+    function staff() { return request.auth != null && exists(member()) && get(member()).data.active == true; }
+
+    // Владелец видит и меняет всё
+    match /{document=**} { allow read, write: if owner(); }
+
+    match /members/{uid} { allow get: if request.auth != null && request.auth.uid == uid; }
+
+    // Сотрудник видит товары и может изменить только остаток
+    match /products/{id} {
+      allow read: if staff();
+      allow update: if staff()
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['stock'])
+        && request.resource.data.stock is number;
+    }
+
+    // Сотрудник видит и записывает только свои продажи, удалить их не может
+    match /staff/{uid} {
+      allow get: if staff() && request.auth.uid == uid;
+      match /sales/{id} {
+        allow read: if staff() && request.auth.uid == uid;
+        allow create: if staff() && request.auth.uid == uid
+          && request.resource.data.keys().hasOnly(['pid','name','qty','price','list','pay','date','ts'])
+          && request.resource.data.qty is number && request.resource.data.qty > 0
+          && request.resource.data.price is number && request.resource.data.price >= 0;
+        allow update: if staff() && request.auth.uid == uid
+          && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['void','voidTs'])
+          && request.resource.data.void == true && !('void' in resource.data);
+      }
+    }
+  }
+}
