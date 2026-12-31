@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Мои цели</title>
+<link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-192.png"><link rel="icon" href="icon-192.png">
+<meta name="theme-color" content="#0b7a4b"><meta name="apple-mobile-web-app-title" content="Мои цели">
+<style>
+@font-face{font-family:Onest;font-weight:100 900;font-display:swap;src:url(../onest-cyr.woff2) format('woff2');unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:Onest;font-weight:100 900;font-display:swap;src:url(../onest-lat.woff2) format('woff2');unicode-range:U+0000-00FF,U+2000-206F,U+20AC,U+20BD,U+2212}
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0e0d0d);--ink:light-dark(#151313,#f5f3f2);--mut:light-dark(#67615f,#aaa3a0);--soft:light-dark(#f4f3f3,#1c1a1a);--line:light-dark(#e5e2e1,#322e2d);--hot:#0b7a4b;--hotink:light-dark(#086b41,#6fe0a8);--mint:light-dark(#c8f5dc,#143f2b);--mintink:light-dark(#0b5c36,#8df0bb);--bad:light-dark(#b8231a,#ff8b80);--spring:cubic-bezier(.22,1.28,.36,1);--ease:cubic-bezier(.22,.9,.24,1)}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 Onest,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,p{margin:0}h1,h2,h3{line-height:1.1;letter-spacing:-.025em}
+h1{font-size:20px;font-weight:800;letter-spacing:0}h2{font-size:30px;font-weight:800}h3{font-size:21px;font-weight:700}
+.sub{font-size:22px;font-weight:800;margin:32px 0 10px}
+button,input,select,textarea{font:inherit;color:inherit}button{cursor:pointer}
+svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
+:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+.wrap{max-width:920px;margin:0 auto;padding:0 16px}
+header{display:flex;justify-content:space-between;align-items:center;padding-block:14px 10px!important}
+.ico{width:46px;height:46px;border:0;border-radius:50%;background:var(--soft);display:grid;place-items:center;transition:transform .35s var(--spring)}
+.ico:active,.btn:active,.card:active,.chip:active,.tool:active{transform:scale(.94)}
+.acts{display:flex;gap:8px;flex-wrap:wrap}
+main{padding-bottom:140px!important}
+section.in>*{animation:up .55s var(--ease) both}section.in>:nth-child(2){animation-delay:.05s}section.in>:nth-child(3){animation-delay:.1s}section.in>:nth-child(4){animation-delay:.15s}section.in>:nth-child(n+5){animation-delay:.2s}
+@keyframes up{from{opacity:0;transform:translateY(26px)}}
+.hero{background:var(--hot);color:#fff;border-radius:34px;padding:22px 22px 18px;overflow:hidden}
+.hero p{font-weight:600}.hero .huge{font-size:clamp(44px,13vw,84px);font-weight:800;letter-spacing:-.05em;line-height:1;margin:4px 0 16px;white-space:nowrap}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.two div{background:rgb(255 255 255/.17);border-radius:20px;padding:12px 14px}.two b{display:block;font-size:21px;letter-spacing:-.02em;white-space:nowrap}.two span{font-size:14px;font-weight:500}
+.kp{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-top:10px}
+.kp div{border-radius:26px;padding:16px 18px;background:var(--soft)}.kp .mint{background:var(--mint);color:var(--mintink)}
+.kp b{display:block;font-size:26px;letter-spacing:-.03em;white-space:nowrap}.kp span{font-size:14px}
+.row{display:flex;align-items:center;gap:12px;width:100%;padding:13px 0;border:0;border-bottom:1px solid var(--line);background:none;text-align:start}
+.row>div{flex:1}.row small,.hint{display:block;font-size:14px;color:var(--mut)}.row b.v{white-space:nowrap}
+.dot{width:44px;height:44px;border-radius:16px;display:grid;place-items:center;background:var(--soft);font-weight:800}.dot.p{background:var(--mint);color:var(--mintink)}
+.head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:10px 0 16px}
+.chips{display:flex;gap:8px;flex-wrap:wrap}
+.chip{border:0;background:var(--soft);border-radius:99px;padding:10px 16px;min-height:44px;font-weight:600;font-size:15px;transition:background .3s,color .3s,transform .35s var(--spring)}
+.chip[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:12px;margin-top:14px}
+.card{background:var(--soft);border:0;border-radius:30px;padding:20px;text-align:start;display:flex;flex-direction:column;gap:10px;transition:transform .4s var(--spring)}
+.card .money{display:flex;flex-wrap:wrap;gap:4px 16px;margin-top:auto;font-weight:700}
+.tag{align-self:flex-start;font-size:14px;font-weight:700;border-radius:99px;padding:4px 12px;background:var(--bg)}
+.tag.work{background:var(--hot);color:#fff}.tag.done{background:var(--mint);color:var(--mintink)}
+.tl{display:flex;flex-wrap:wrap;gap:6px}.tl span{font-size:14px;font-weight:500;border:1px solid var(--line);border-radius:10px;padding:3px 9px}
+.warn{color:var(--bad)}
+.btn{border:0;border-radius:20px;background:var(--ink);color:var(--bg);font-weight:700;padding:12px 18px;min-height:50px;transition:transform .35s var(--spring)}
+.btn.hot{background:var(--hot);color:#fff}.btn.soft{background:var(--soft);color:var(--ink)}.btn.red{background:none;color:var(--bad)}.btn.wide{width:100%;min-height:58px;font-size:18px;border-radius:24px}.btn:disabled{opacity:.45}
+.month{display:flex;align-items:center;gap:8px}.month b{flex:1;text-align:center;font-size:19px}
+.bar{height:10px;border-radius:9px;background:var(--soft);margin-top:7px;overflow:hidden}.bar i{display:block;height:100%;border-radius:9px;background:var(--hot);transition:width .8s var(--ease)}
+.empty{color:var(--mut);padding:12px 0}
+nav{position:fixed;left:50%;bottom:calc(14px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:5;display:grid;grid-template-columns:repeat(4,1fr);width:min(400px,calc(100vw - 20px));padding:7px;border-radius:32px;background:light-dark(rgb(21 19 19/.93),rgb(48 44 43/.93));backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);color:#fff;box-shadow:0 14px 36px rgb(0 0 0/.28);transition:transform .45s var(--ease)}
+nav.away{transform:translate(-50%,170%)}
+nav em{position:absolute;top:7px;bottom:7px;left:7px;width:calc((100% - 14px)/4);border-radius:26px;background:rgb(255 255 255/.17);transition:transform .5s var(--spring)}
+nav button{position:relative;border:0;background:none;color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:54px;padding:4px 0;font-size:13px;font-weight:600;border-radius:26px}
+nav .plus{background:var(--hot);color:#fff;transition:transform .4s var(--spring)}nav .plus:active{transform:scale(.88) rotate(8deg)}
+nav :focus-visible{outline-color:#fff}
+.veil{position:fixed;inset:0;z-index:8;background:rgb(0 0 0/.5);display:flex;align-items:flex-end;justify-content:center;opacity:0;visibility:hidden;transition:opacity .3s,visibility .3s}
+.veil.on{opacity:1;visibility:visible}
+.sheet{width:min(560px,100%);max-height:92dvh;overflow:auto;overscroll-behavior:contain;background:var(--bg);border-radius:34px 34px 0 0;padding:12px 20px calc(22px + env(safe-area-inset-bottom));transform:translateY(100%);transition:transform .5s var(--ease)}
+.veil.on .sheet{transform:none}.sheet::before{content:'';display:block;width:44px;height:5px;border-radius:9px;background:var(--line);margin:0 auto 16px}
+.sheet h2{font-size:26px;margin-bottom:16px}
+label,.lab{display:block;font-size:14px;font-weight:600;color:var(--mut);margin:0 0 6px}
+.f{margin-bottom:14px}.g2{display:grid;grid-template-columns:1fr 1fr;gap:10px;align-items:end}
+input:not([type=checkbox]),select,textarea{width:100%;font-size:16px;font-weight:500;background:var(--soft);border:2px solid transparent;border-radius:18px;padding:12px 14px;min-height:54px;transition:border-color .2s}
+input:focus,select:focus,textarea:focus{outline:0;border-color:var(--hot)}textarea{min-height:84px;resize:vertical}
+.pick{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:8px}
+.tool{position:relative;border-radius:99px;transition:transform .35s var(--spring);margin:0}.tool input{position:absolute;opacity:0;inset:0}.tool span{display:block;background:var(--soft);color:var(--ink);padding:10px 15px;border-radius:99px;font-size:15px;transition:background .25s}.tool input:checked+span{background:var(--hot);color:#fff}.tool input:focus-visible+span{outline:3px solid var(--ink)}
+.quick{display:grid;gap:10px}.quick .btn{display:flex;align-items:center;gap:14px;min-height:72px;font-size:19px;border-radius:26px;text-align:start;padding:12px 20px}
+.toast{position:fixed;left:50%;top:calc(12px + env(safe-area-inset-top));z-index:10;transform:translate(-50%,-180%);background:var(--ink);color:var(--bg);border-radius:24px;padding:13px 20px;font-weight:600;width:max-content;max-width:calc(100vw - 24px);transition:transform .55s var(--spring);pointer-events:none}
+.toast.on{transform:translate(-50%,0)}
+#say{background:var(--soft);border-radius:20px;padding:14px 18px;margin-bottom:12px}#say:empty{display:none}
+#login{max-width:420px;margin:8vh auto 0;background:var(--hot);color:#fff;border-radius:34px;padding:24px}#login label{color:#fff}#login input{background:#fff;color:#151313}#login input:focus{border-color:#fff}#login .btn{background:#151313;color:#fff}#login p{font-weight:600;margin-top:12px}#login h2{margin-bottom:18px}
+@media(min-width:760px){.kp{grid-template-columns:repeat(4,1fr)}.veil{align-items:center}.sheet{border-radius:34px;transform:translateY(60px)}.hero{padding:32px}}
+@media(max-width:380px){.kp b{font-size:22px}.two b{font-size:18px}nav button{font-size:13px;letter-spacing:-.03em}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+.road{position:relative;height:14px;border-radius:9px;background:rgb(255 255 255/.22);margin:4px 0 30px}.road i{position:absolute;inset:0 auto 0 0;border-radius:9px;background:#fff;min-width:14px;transition:width .9s var(--ease)}
+.road u{position:absolute;top:-5px;width:3px;height:24px;border-radius:3px;background:#ffd24a;transition:left .9s var(--ease)}.road span{position:absolute;top:22px;font-size:14px;font-weight:600;white-space:nowrap}
+.hero h2{font-size:24px;margin-top:2px}.hero .huge{white-space:normal;font-size:clamp(40px,12vw,76px);margin:10px 0 14px;overflow-wrap:anywhere}.hero .btn{background:#fff;color:#151313}
+.todo{display:flex;align-items:center;gap:6px;border-bottom:1px solid var(--line)}.todo>button:last-child{flex:1;border:0;background:none;text-align:start;padding:13px 0;min-height:56px}.todo small{display:block;font-size:14px;color:var(--mut)}
+.tick{width:48px;height:48px;margin-left:-8px;border:0;background:none;display:grid;place-items:center;flex:none}.tick::before{content:'';width:28px;height:28px;border-radius:50%;border:2.5px solid var(--mut);transition:.3s var(--spring)}.tick:active::before{transform:scale(.8)}
+.tick.on::before{background:var(--mintink);border-color:var(--mintink);box-shadow:inset 0 0 0 5px var(--mint)}.todo.off>button:last-child{color:var(--mut);text-decoration:line-through}
+.week{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;margin-top:10px}.week div{text-align:center;font-size:14px;font-weight:600;border-radius:18px;background:var(--soft);padding:9px 0 8px;color:var(--mut)}.week b{display:block;font-size:18px;color:var(--ink)}.week .now{outline:2px solid var(--hot)}.week .full{background:var(--mint);color:var(--mintink)}.week .full b{color:inherit}.week .full s{font-size:15px;color:inherit}.week s{display:block;height:14px;text-decoration:none;font-size:20px;line-height:14px;color:var(--hotink)}
+.day{border-bottom:1px solid var(--line);padding:8px 0;display:flex;gap:12px}.day>b{width:46px;flex:none;padding-top:9px;font-size:18px;line-height:1.1}.day>b small{display:block;font-size:14px;font-weight:500;color:var(--mut)}.day.now>b{color:var(--hotink)}.day>div{flex:1;display:grid;gap:6px}
+.reel{border:0;border-radius:18px;background:var(--soft);padding:11px 14px;text-align:start;min-height:48px;overflow-wrap:anywhere}.reel small{display:block;font-size:14px;color:var(--mut)}.reel.done{background:var(--mint);color:var(--mintink)}.reel.done small{color:inherit}.reel.late small{color:var(--bad)}
+.add{border:0;background:none;color:var(--mut);text-align:start;min-height:48px;padding:0;font-weight:600}
+.lock{opacity:.75}.card .bar{background:var(--bg);margin:0}.back{border:0;background:none;min-height:44px;padding:0;font-weight:600;color:var(--hotink);display:flex;align-items:center;gap:4px}
+</style>
+</head>
+<body>
+<header class="wrap"><h1>Мои цели</h1><div class="acts"><button class="ico" id="vol" type="button"></button><button class="ico" id="out" type="button" aria-label="Выйти" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 4H5v16h5M14 8l4 4-4 4M18 12H9"/></svg></button></div></header>
+<main class="wrap">
+<div id="say" role="status">Загружаю…</div>
+<form id="login" hidden><h2>Вход</h2><div class="f"><label for="lU">Email</label><input id="lU" required autocomplete="username" autocapitalize="none"></div><div class="f"><label for="lP">Пароль</label><input id="lP" type="password" required autocomplete="current-password"></div><button class="btn wide">Войти</button><p id="lE" role="alert">Email и пароль те же, что в BIOMEN</p></form>
+
+<section id="home" hidden>
+ <div class="hero" id="hero"></div>
+ <div><h2 class="sub">Сделать сегодня</h2><div id="tT"></div></div>
+ <div><h2 class="sub" id="wT"></h2><div class="week" id="wW"></div></div>
+</section>
+
+<section id="goals" hidden>
+ <div class="head"><h2>Цели</h2><button class="btn hot" type="button" data-a="goal">Добавить</button></div>
+ <div class="cards" id="gL"></div>
+ <div><h2 class="sub">Копия данных</h2><div class="acts"><button class="btn soft" type="button" data-a="save">Сохранить копию</button><button class="btn soft" type="button" data-a="load">Загрузить</button></div><input type="file" id="bF" accept=".json,application/json" hidden></div>
+</section>
+
+<section id="goal" hidden></section>
+
+<section id="content" hidden>
+ <div class="head"><h2>Рилсы</h2><button class="btn hot" type="button" data-a="reel">Добавить</button></div>
+ <div class="month"><button class="ico" type="button" data-w="-7" aria-label="Прошлая неделя"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><b id="cT"></b><button class="ico" type="button" data-w="7" aria-label="Следующая неделя"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button></div>
+ <div class="kp"><div class="mint"><span>Выложено за неделю</span><b id="cN"></b></div><button type="button" class="card" data-a="norm" style="border-radius:26px;padding:16px 18px;gap:0"><span style="font-size:14px">План на неделю</span><b id="cP" style="font-size:26px"></b></button></div>
+ <div class="acts" id="cA" style="margin-top:12px"></div>
+ <div id="cD" style="margin-top:8px"></div>
+ <div><h2 class="sub">Идеи без даты</h2><div id="cI" class="day" style="display:grid;gap:6px;border:0"></div></div>
+ <div><h2 class="sub">Что зашло лучше всего</h2><div id="cB"></div></div>
+</section>
+</main>
+
+<nav id="nav" aria-label="Разделы" hidden><em></em>
+<button data-t="home"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg>Сегодня</button>
+<button data-t="goals"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 21V4M6 5h12l-3 4 3 4H6"/></svg>Цели</button>
+<button class="plus" data-a="quick" aria-label="Добавить"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button>
+<button data-t="content"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h10v18H7zM10.5 9.5v5l4-2.5z"/></svg>Рилсы</button></nav>
+
+<div class="veil" id="veil"><form class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="sT"><h2 id="sT"></h2><div id="sB"></div></form></div>
+<div class="toast" id="toast" role="status"></div>
+<script src="../config.js"></script><script src="../backend.js"></script><script src="../ai/sound.js"></script>
+<script>
+{
+const $=id=>document.getElementById(id),esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const nf=new Intl.NumberFormat('ru-RU',{maximumFractionDigits:0}),nb=n=>nf.format(Math.round(n||0)||0),rub=n=>nb(n).replace('-','−')+'\u00a0₽';
+const num=v=>{const n=parseFloat(String(v??'').replace(/\s/g,'').replace(',','.'));return isFinite(n)?n:0},str=v=>v==null?'':String(v),sum=(a,f)=>a.reduce((x,y)=>x+f(y),0);
+const pad=n=>String(n).padStart(2,'0'),ymd=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate()),today=()=>ymd(new Date()),okD=s=>/^\d{4}-\d\d-\d\d$/.test(s),ru=s=>s.split('-').reverse().join('.');
+const addM=(m,n)=>{const[y,k]=m.split('-').map(Number),d=new Date(y,k-1+n,1);return d.getFullYear()+'-'+pad(d.getMonth()+1)},mName=(m,o={month:'long',year:'numeric'})=>{const[y,k]=m.split('-').map(Number);return new Date(y,k-1,1).toLocaleDateString('ru-RU',o).replace(' г.','')};
+
+const ST={idea:'Идея',shoot:'Снять',edit:'Смонтировать',post:'Выложить',done:'Выложен'},SK=Object.keys(ST),TOPICS=['Польза','История','До и после','Отзыв','Продажа','Закулисье','ИИ'];
+const MODE={set:'Число, которое меняется: подписчики, вес',add:'Копится: деньги, часы, клиенты',ai:'Сам считает доход от ИИ-клиентов',reels:'Сам считает выложенные рилсы',steps:'Без числа, только шаги'};
+let db,uid,ready=false,goals=[],logs=[],reels=[],money=[],norm=4,tab='home',open='',week='';
+const G=id=>goals.find(g=>g.id===id),addD=(s,n)=>{const[y,m,d]=s.split('-').map(Number);return ymd(new Date(y,m-1,d+n))},days=(a,b)=>{const t=s=>{const[y,m,d]=s.split('-').map(Number);return Date.UTC(y,m-1,d)};return Math.round((t(b)-t(a))/864e5)},monday=s=>{const[y,m,d]=s.split('-').map(Number);return addD(s,-((new Date(y,m-1,d).getDay()+6)%7))};
+const word=(n,a,b,c)=>{n=Math.abs(n)%100;const k=n%10;return n>10&&n<20?c:k===1?a:k>1&&k<5?b:c},dShort=s=>{const[y,m,d]=s.split('-').map(Number);return new Date(y,m-1,d).toLocaleDateString('ru-RU',{day:'numeric',month:'short'}).replace('.','')},nice=n=>n<10&&n%1?String(Math.ceil(n*10)/10).replace('.',','):nb(Math.ceil(n)),dayN=n=>n+' '+word(n,'день','дня','дней');
+
+/* sound */
+let snd=null,ac=null,vol=1;try{const v=localStorage.getItem('ai_vol');if(v!==null)vol=+v}catch(e){}
+function play(k,...a){if(!vol)return;try{if(!ac){ac=new(window.AudioContext||window.webkitAudioContext)();snd=makeSound(ac)}if(ac.state!=='running')ac.resume();snd.volume(vol);snd.play(k,...a)}catch(e){}}
+function rVol(){$('vol').innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9z'+(vol===0?'M17 9l5 6M22 9l-5 6':vol<1?'M16.5 9a4 4 0 010 6':'M16.5 9a4 4 0 010 6M19 6.5a8 8 0 010 11')+'"/></svg>';$('vol').setAttribute('aria-label','Звук: '+(vol===0?'выключен':vol<1?'тихо':'громко'))}
+$('vol').onclick=()=>{vol=vol===1?.35:vol?0:1;try{localStorage.setItem('ai_vol',vol)}catch(e){}rVol();play('income');toast(vol===0?'Звук выключен':vol<1?'Звук тихий':'Звук громкий')};rVol();
+document.addEventListener('click',e=>{const b=e.target.closest('button,.tool,summary');if(b&&!b.matches('#vol,[data-t],[data-a],[data-x]')&&!(b.type==='submit'))play('tap')},true);
+
+let tt;function toast(m){$('toast').textContent=m;$('toast').classList.add('on');clearTimeout(tt);tt=setTimeout(()=>$('toast').classList.remove('on'),3600)}
+const say=m=>$('say').textContent=m;
+
+/* tabs */
+const order=['home','goals',null,'content'];
+function show(t,quiet){tab=t;for(const x of['home','goals','goal','content'])$(x).hidden=x!==t;const s=$(t);s.classList.remove('in');void s.offsetWidth;s.classList.add('in');const i=order.indexOf(t==='goal'?'goals':t);$('nav').querySelector('em').style.transform=`translateX(${i*100}%)`;for(const b of $('nav').querySelectorAll('[data-t]'))b.setAttribute('aria-current',b.dataset.t===(t==='goal'?'goals':t));$('nav').classList.remove('away');scrollTo(0,0);if(!quiet)play('tab',i>2?i-1:i)}
+$('nav').addEventListener('click',e=>{const t=e.target.closest('[data-t]')?.dataset.t;if(t&&t!==tab)show(t);else if(t)scrollTo({top:0,behavior:'smooth'})});
+let y0=0;addEventListener('scroll',()=>{const y=Math.max(0,scrollY);if(Math.abs(y-y0)<10)return;$('nav').classList.toggle('away',y>y0&&y>90&&innerHeight+y<document.body.scrollHeight-20);y0=y},{passive:true});
+$('nav').addEventListener('focusin',()=>$('nav').classList.remove('away'));
+
+/* bottom sheet */
+let done=null,back=null;
+function sheet(title,html,{ok='Сохранить',no=1}={}){back=document.activeElement;$('sT').textContent=title;$('sB').innerHTML=html+(ok?`<button class="btn hot wide" style="margin-top:8px">${ok}</button>`:'')+(no?'<button type="button" class="btn soft wide" data-x style="margin-top:8px">Закрыть</button>':'');$('sheet').scrollTop=0;$('veil').classList.add('on');document.body.style.overflow='hidden';play('open');const f=$('sB').querySelector('input:not([type=checkbox]),textarea,select,button');setTimeout(()=>innerWidth>760&&f?.focus(),60);return new Promise(r=>done=r)}
+function shut(v,quiet){if(!done)return;$('veil').classList.remove('on');document.body.style.overflow='';document.activeElement?.blur?.();if(!quiet)play('close');const d=done;done=null;back?.focus?.({preventScroll:true});d(v)}
+$('veil').addEventListener('click',e=>{if(e.target===$('veil')||e.target.closest('[data-x]'))shut(null)});
+addEventListener('keydown',e=>{if(e.key==='Escape')shut(null)});
+$('sheet').addEventListener('submit',e=>{e.preventDefault();const f=new FormData(e.target),o={};for(const[k,v]of f)o[k]=String(v).trim();shut(o,1)});
+let sy=null;$('sheet').addEventListener('touchstart',e=>{sy=$('sheet').scrollTop<=0&&!e.target.closest('input,textarea,select')?e.touches[0].clientY:null},{passive:true});
+$('sheet').addEventListener('touchmove',e=>{if(sy===null)return;const d=e.touches[0].clientY-sy;$('sheet').style.transition='none';$('sheet').style.transform=d>0?`translateY(${d}px)`:''},{passive:true});
+$('sheet').addEventListener('touchend',e=>{if(sy===null)return;const d=e.changedTouches[0].clientY-sy;$('sheet').style.transition='';$('sheet').style.transform='';sy=null;if(d>110)shut(null)});
+const F=(n,l,v='',a='')=>`<div class="f"><label for="i_${n}">${l}</label><input id="i_${n}" name="${n}" value="${esc(v)}" ${a}></div>`,MON='type="number" min="0" step="any" inputmode="decimal"';
+const SEL=(n,l,o,v)=>`<div class="f"><label for="i_${n}">${l}</label><select id="i_${n}" name="${n}">${o.map(([k,t])=>`<option value="${esc(k)}" ${k===v?'selected':''}>${esc(t)}</option>`).join('')}</select></div>`;
+
+
+/* the numbers behind a goal */
+const mine=g=>logs.filter(l=>l.goal===g.id);
+const aiIn=g=>money.filter(o=>o.type==='in'&&(o.kind==='setup'||o.kind==='sub')&&o.date>=g.from);
+function cur(g){if(g.mode==='steps')return g.steps.filter(s=>s.done).length;if(g.mode==='ai')return sum(aiIn(g),o=>o.sum);if(g.mode==='reels')return reels.filter(r=>r.status==='done'&&r.posted>=g.from).length;const l=mine(g);return g.mode==='set'?(l[0]?.value??g.start):g.start+sum(l,x=>x.value)}
+const goalOf=g=>g.mode==='steps'?g.steps.length:g.target,reached=g=>{const t=goalOf(g);return g.mode==='steps'?t>0&&cur(g)>=t:g.target<g.start?cur(g)<=t:cur(g)>=t};
+const part=g=>{const a=g.mode==='set'?g.start:0,t=goalOf(g);return t===a?0:Math.min(1,Math.max(0,(cur(g)-a)/(t-a)))};
+const locked=g=>{const p=G(g.after);return p&&p.id!==g.id&&!reached(p)?p:null};
+const val=(g,n)=>nb(n).replace('-','−')+(g.unit?'\u00a0'+esc(g.unit):'');
+// where the bar should be today if the work goes evenly
+const wantK=g=>okD(g.due)&&g.due>g.from?Math.min(1,Math.max(0,days(g.from,today())/days(g.from,g.due))):null;
+function pace(g){
+ if(reached(g))return'Цель достигнута!';if(g.mode==='steps')return g.steps.length?`Шагов сделано: ${cur(g)} из ${g.steps.length}`:'Добавь первый шаг';
+ const rest=Math.abs(g.target-cur(g));if(!okD(g.due))return`Осталось ${val(g,rest)}`;const d=days(today(),g.due)+1;if(d<=0)return`Срок прошёл, осталось ${val(g,rest)}`;
+ return rest/d>=1||g.unit==='₽'?`Нужно ${nice(rest/d)}${g.unit?'\u00a0'+esc(g.unit):''} в день`:`Нужно ${nice(rest/d*7)}${g.unit?'\u00a0'+esc(g.unit):''} в неделю`}
+function gap(g){const w=wantK(g);if(w===null||g.mode==='steps'||reached(g))return'';const a=g.mode==='set'?g.start:0,d=(w-part(g))*Math.abs(g.target-a);return d<=0||w===0?'Идёшь по плану':`Отстаёшь на ${val(g,Math.ceil(d))}`}
+const left=g=>{if(!okD(g.due))return'без срока';const d=days(today(),g.due);return d<0?'срок прошёл':d===0?'последний день':'осталось '+dayN(d)};
+const payers=g=>new Set(aiIn(g).map(o=>o.client).filter(Boolean)).size;
+
+/* reels */
+const late=r=>r.status!=='done'&&okD(r.date)&&r.date<today(),posted=(a,b)=>reels.filter(r=>r.status==='done'&&r.posted>=a&&r.posted<=b);
+const reelB=r=>`<button type="button" class="reel ${r.status==='done'?'done':late(r)?'late':''}" data-a="reel" data-id="${esc(r.id)}">${esc(r.title)}<small>${r.status==='done'?`Выложен${r.views?`, ${nb(r.views)} ${word(r.views,'просмотр','просмотра','просмотров')}`:''}`:(r.status==='idea'?'Дальше: снять':'Дальше: '+ST[r.status].toLowerCase())+(r.topic?` · ${esc(r.topic)}`:'')}</small></button>`;
+const none=t=>`<p class="empty">${t}</p>`,todo=(a,id,t,s,k='',b='')=>`<div class="todo"><button type="button" class="tick" data-a="${a}" data-id="${esc(id)}" ${k!==''?`data-k="${k}"`:''} aria-label="Готово: ${esc(t)}"></button><button type="button" data-a="${b}" data-id="${esc(id)}">${esc(t)}<small>${s}</small></button></div>`;
+
+function render(){
+ const t=today(),live=goals.filter(g=>!reached(g)),main=live.find(g=>!locked(g)&&g.mode!=='steps')||live.find(g=>!locked(g));
+ if(main){const w=wantK(main),v=main.mode==='steps';$('hero').innerHTML=`<p>${left(main)[0].toUpperCase()+left(main).slice(1)}</p><h2>${esc(main.title)}</h2><div class="huge">${v?cur(main)+' из '+goalOf(main):val(main,cur(main))}</div><div class="road" role="img" aria-label="Пройдено ${Math.round(part(main)*100)} процентов"><i style="width:${part(main)*100}%"></i>${w!==null&&!v?`<u style="left:calc(${w*100}% - ${w*3}px)"></u><span style="${w>.5?`right:${(1-w)*100}%`:`left:${w*100}%`};color:#ffe08a">план на сегодня</span>`:''}</div><div class="two" style="margin-bottom:14px"><div><span>${esc(gap(main)||'Пройдено')}</span><b>${Math.round(part(main)*100)}%</b></div><div><span>Чтобы успеть</span><b style="white-space:normal;font-size:17px;line-height:1.25">${pace(main)}</b></div></div><button type="button" class="btn wide" data-a="${main.mode==='set'||main.mode==='add'?'log':'show'}" data-id="${esc(main.id)}">${main.mode==='set'?'Записать, сколько сейчас':main.mode==='add'?'Записать':'Открыть цель'}</button>`}
+ else $('hero').innerHTML=goals.length?'<h2>Все цели достигнуты</h2><button type="button" class="btn wide" data-a="goal" style="margin-top:16px">Поставить новую</button>':'<h2>Какая твоя первая цель?</h2><button type="button" class="btn wide" data-a="goal" style="margin-top:16px">Поставить цель</button>';
+
+ const mon=monday(t),sun=addD(mon,6),wk=posted(mon,sun).length,due=reels.filter(r=>r.status!=='done'&&okD(r.date)&&r.date<=t).sort((a,b)=>a.date.localeCompare(b.date)).slice(0,3);
+ const list=due.map(r=>todo('step',r.id,(r.status==='idea'?'Снять':ST[r.status])+': '+r.title,late(r)?`Рилс с ${dShort(r.date)}. Можно перенести.`:'Рилс на сегодня','','reel'));
+ if(!due.length&&wk<norm&&!posted(t,t).length)list.push(`<div class="todo"><button type="button" class="tick" data-a="reel" aria-label="Запланировать рилс"></button><button type="button" data-a="reel">Придумать один рилс<small>На этой неделе выложено ${wk} из ${norm}</small></button></div>`);
+ for(const g of live)if(!locked(g)){const i=g.steps.findIndex(s=>!s.done);if(i>=0&&list.length<6)list.push(todo('tick',g.id,g.steps[i].t,esc(g.title),i,'show'))}
+ for(const g of live)if(g.mode==='set'&&!locked(g)&&g!==main&&mine(g)[0]?.date!==t)list.push(todo('log',g.id,'Записать: '+g.title,'Займёт 10 секунд','','log'));
+ $('tT').innerHTML=list.join('')||none('На сегодня всё сделано. Отдыхай.');
+ $('wT').textContent=`Рилсы за неделю: ${wk} из ${norm}`;
+ $('wW').innerHTML=['Пн','Вт','Ср','Чт','Пт','Сб','Вс'].map((n,i)=>{const d=addD(mon,i),p=posted(d,d).length,q=reels.some(r=>r.status!=='done'&&r.date===d);return`<div class="${p?'full':''} ${d===t?'now':''}" aria-label="${n}, выложено ${p}${q?', есть план':''}">${n}<b>${+d.slice(8)}</b><s>${p?'✓':q?'•':''}</s></div>`}).join('');
+
+ $('gL').innerHTML=goals.map(g=>{const p=locked(g),d=reached(g);return`<button type="button" class="card ${p?'lock':''}" data-a="show" data-id="${esc(g.id)}"><span class="tag ${d?'done':p?'':'work'}">${d?'Достигнута':p?'Сначала: '+esc(p.title):left(g)}</span><h3>${esc(g.title)}</h3><span class="bar" style="width:100%"><i style="width:${part(g)*100}%"></i></span><span class="money"><span>${g.mode==='steps'?`${cur(g)} из ${g.steps.length} шагов`:`${val(g,cur(g))} из ${val(g,g.target)}`}</span></span>${d||g.mode==='steps'?'':`<span class="hint" style="margin:0">${pace(g)}</span>`}</button>`}).join('')||none('Целей пока нет. Нажми «Добавить».');
+
+ week||=mon;const we=addD(week,6),inW=reels.filter(r=>r.status==='done'?r.posted>=week&&r.posted<=we:r.date>=week&&r.date<=we),free=norm-inW.length;
+ $('cT').textContent=week===mon?'Эта неделя':`${dShort(week)} – ${dShort(we)}`;$('cN').textContent=posted(week,we).length;$('cP').textContent=norm;
+ $('cA').innerHTML=free>0&&we>=t?`<button type="button" class="btn soft wide" data-a="spread">Расставить по дням ещё ${free}</button>`:'';
+ $('cD').innerHTML=[0,1,2,3,4,5,6].map(i=>{const d=addD(week,i),l=inW.filter(r=>(r.status==='done'?r.posted:r.date)===d);return`<div class="day ${d===t?'now':''}"><b>${+d.slice(8)}<small>${['пн','вт','ср','чт','пт','сб','вс'][i]}</small></b><div>${l.map(reelB).join('')}${d>=t&&!l.length?`<button type="button" class="add" data-a="reel" data-d="${d}">Добавить рилс</button>`:l.length?'':'<span class="empty">Ничего</span>'}</div></div>`}).join('');
+ $('cI').innerHTML=reels.filter(r=>r.status!=='done'&&!okD(r.date)).map(reelB).join('')||none('Пришла идея? Запиши её без даты, чтобы не забыть.');
+ const best=reels.filter(r=>r.status==='done'&&(r.views||r.subs)).sort((a,b)=>b.subs-a.subs||b.views-a.views).slice(0,5);
+ $('cB').innerHTML=best.map(r=>`<button type="button" class="row" data-a="reel" data-id="${esc(r.id)}"><div>${esc(r.title)}<small>${esc(r.topic)}${r.topic?' · ':''}${nb(r.views)} ${word(r.views,'просмотр','просмотра','просмотров')}</small></div><b class="v">+${nb(r.subs)}</b></button>`).join('')||none('Выложил рилс? Через день открой его здесь и впиши просмотры и новых подписчиков. Станет видно, что снимать ещё.');
+ if(open)rGoal()}
+
+function rGoal(){const g=G(open);if(!g){open='';if(tab==='goal')show('goals',1);return}const p=locked(g),l=mine(g),s=g.mode==='steps',man=g.mode==='set'||g.mode==='add';
+ $('goal').innerHTML=`<button type="button" class="back" data-a="back"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>Все цели</button><h2 style="margin:6px 0 4px">${esc(g.title)}</h2><p class="hint" style="margin-bottom:14px">${p?`Начнётся после цели «${esc(p.title)}». Подготовиться можно уже сейчас.`:reached(g)?'Цель достигнута!':left(g)+(okD(g.due)?`, до ${ru(g.due)}`:'')}</p>
+ <div class="bar" style="height:14px"><i style="width:${part(g)*100}%"></i></div>${s?'':`<div class="kp"><div class="mint"><span>Сейчас</span><b>${val(g,cur(g))}</b></div><div><span>Цель</span><b>${val(g,g.target)}</b></div></div>`}
+ ${s?'':`<p style="margin:14px 0;font-weight:600">${pace(g)}${gap(g)?'. '+gap(g)+'.':''}</p>`}${g.mode==='ai'?`<p class="hint">Деньги сами приходят из приложения «ИИ-проекты», с ${ru(g.from)}.${g.clients?` Заплатили клиентов: ${payers(g)} из ${g.clients}.`:''}</p>`:g.mode==='reels'?`<p class="hint">Считаю рилсы, выложенные с ${ru(g.from)}.</p>`:''}
+ <div class="acts" style="margin-top:14px">${man?`<button type="button" class="btn hot" data-a="log" data-id="${esc(g.id)}">Записать</button>`:''}<button type="button" class="btn soft" data-a="goal" data-id="${esc(g.id)}">Изменить</button><button type="button" class="btn red" data-a="del" data-id="${esc(g.id)}">Удалить</button></div>
+ <h2 class="sub">Шаги</h2>${g.steps.map((x,i)=>`<div class="todo ${x.done?'off':''}"><button type="button" class="tick ${x.done?'on':''}" data-a="tick" data-id="${esc(g.id)}" data-k="${i}" aria-pressed="${!!x.done}" aria-label="${esc(x.t)}"></button><button type="button" data-a="editStep" data-id="${esc(g.id)}" data-k="${i}">${esc(x.t)}</button></div>`).join('')||none('Разбей цель на мелкие шаги. Первый должен занимать не больше 15 минут.')}<button type="button" class="btn soft wide" style="margin-top:12px" data-a="editStep" data-id="${esc(g.id)}">Добавить шаг</button>
+ ${man?`<h2 class="sub">Записи</h2>${l.slice(0,60).map(x=>`<button type="button" class="row" data-a="dropLog" data-id="${esc(x.id)}"><div>${ru(x.date)}</div><b class="v">${g.mode==='add'&&x.value>0?'+':''}${val(g,x.value)}</b></button>`).join('')||none('Записей ещё нет')}`:''}`}
+
+$('content').addEventListener('click',e=>{const w=e.target.closest('[data-w]')?.dataset.w;if(w){week=addD(week,+w);render()}});
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&ready)render()});
+
+/* saving */
+let line=Promise.resolve();
+const save=(fn,msg,sound='ok')=>line=line.then(async()=>{const before=new Set(goals.filter(reached).map(g=>g.id));try{db.begin();fn();const how=await db.commit();render();const win=goals.find(g=>reached(g)&&!before.has(g.id)),next=win&&goals.find(g=>g.after===win.id&&!reached(g));play(win?'win':sound);toast((win?`Цель достигнута: ${win.title}!${next?` Теперь: ${next.title}`:''}`:msg)+(how==='later'?'. Отправится, когда появится интернет.':''));return true}catch(e){db.drop();console.error(e);play('bad');toast('Не сохранилось. Проверь интернет.');return false}});
+const setSteps=(g,f,msg,snd)=>save(()=>{const l=G(g.id).steps.map(s=>({...s}));f(l);db.doc('goals/'+g.id).update({steps:l})},msg,snd);
+const clean=d=>({title:str(d.title).slice(0,80),mode:MODE[d.mode]?d.mode:'steps',unit:str(d.unit).slice(0,15),start:num(d.start),target:num(d.target),from:okD(d.from)?d.from:today(),due:okD(d.due)?d.due:'',after:str(d.after),clients:num(d.clients),steps:(d.steps||[]).map(s=>({t:str(s.t??s).slice(0,120),done:str(s.done)})),order:num(d.order),created:Date.now()});
+const act={
+ async quick(){const w=sheet('Что добавить?','<div class="quick"><button type="button" class="btn hot" data-go="reel">Рилс или идею</button><button type="button" class="btn" data-go="num">Записать цифру</button><button type="button" class="btn soft" data-go="goal">Новую цель</button></div>',{ok:''});$('sB').querySelector('.quick').onclick=e=>{const g=e.target.closest('[data-go]')?.dataset.go;if(g)shut(g,1)};const g=await w;if(g==='num'){const l=goals.filter(x=>(x.mode==='set'||x.mode==='add')&&!reached(x));if(!l.length)return toast('Нет целей с числом. Сначала добавь цель.');if(l.length===1)return act.log(l[0].id);const r=await sheet('В какую цель?',SEL('g','Цель',l.map(x=>[x.id,x.title]),l[0].id),{ok:'Дальше'});if(r)act.log(r.g)}else if(g)act[g]()},
+ async log(id){const g=G(id),add=g.mode==='add',r=await sheet(g.title,`<p class="f">Сейчас: ${val(g,cur(g))}</p>`+F('v',add?'Сколько добавить':'Сколько сейчас','','type="number" step="any" inputmode="decimal" required')+F('d','Дата',today(),`type="date" required max="${today()}"`),{ok:'Записать'});if(!r)return;const v=num(r.v),d=v-cur(g);
+  save(()=>db.collection('goalLogs').doc().set({goal:id,value:v,date:okD(r.d)?r.d:today(),ts:Date.now()}),add?`Записал ${val(g,v)}`:d>0&&g.target>g.start?`+${nb(d)}! Стало ${val(g,v)}`:'Записал '+val(g,v),'income')},
+ async dropLog(id){const l=logs.find(x=>x.id===id),g=G(l.goal);if(await sheet('Удалить запись?',`<p class="f">${ru(l.date)}: ${val(g,l.value)}</p>`,{ok:'Удалить'}))save(()=>db.doc('goalLogs/'+id).delete(),'Запись удалена','expense')},
+ show(id){open=id;rGoal();show('goal')},back(){open='';show('goals')},
+ tick(id,b){const g=G(id),k=+b.dataset.k,was=g.steps[k]?.done;if(!g.steps[k])return;setSteps(g,l=>{l[k].done=was?'':today()},was?'Вернул шаг':'Шаг сделан',was?'close':'income')},
+ async editStep(id,b){const g=G(id),k=b.dataset.k===undefined?-1:+b.dataset.k,w=sheet(k<0?'Новый шаг':'Шаг',F('t','Что сделать',k<0?'':g.steps[k].t,'required maxlength="120" placeholder="Например, написать 5 знакомым"')+(k<0?'':'<button type="button" class="btn red wide" data-go="del">Удалить шаг</button>'));$('sB').onclick=e=>{if(e.target.closest('[data-go]'))shut('del',1)};const r=await w;$('sB').onclick=null;if(!r)return;if(r==='del')return setSteps(g,l=>l.splice(k,1),'Шаг удалён','expense');if(r.t)setSteps(g,l=>k<0?l.push({t:r.t,done:''}):l[k].t=r.t,'Сохранено')},
+ async goal(id){const g=G(id),o=goals.filter(x=>x.id!==id&&!chain(x,id)),w=sheet(g?'Изменить цель':'Новая цель',F('title','Чего хочу',g?.title,'required maxlength="80" placeholder="Например, вес 82 кг"')+SEL('mode','Как считать',Object.entries(MODE),g?.mode||'add')+`<div id="gn"><div class="g2">${F('target','Цель',g?.target||'','type="number" step="any" inputmode="decimal"')}${F('unit','В чём',g?.unit??'₽','maxlength="15" placeholder="₽, кг"')}</div><div id="gs">${F('start','Сколько сейчас',g?.start??'','type="number" step="any" inputmode="decimal" placeholder="0"')}</div></div>`+F('due','Срок (можно не ставить)',g?.due,'type="date"')+(o.length?SEL('after','Начать после цели',[['','Сразу'],...o.map(x=>[x.id,x.title])],g?.after||''):''));
+  const sync=()=>{const m=$('i_mode').value;$('gn').hidden=m==='steps';$('gs').hidden=m==='ai'||m==='reels';$('i_target').required=m!=='steps';$('gs').querySelector('label').textContent=m==='add'?'Уже накоплено':g?'С какого числа начал':'Сколько сейчас'};$('i_mode').onchange=sync;sync();const r=await w;if(!r||!r.title)return;const auto=r.mode==='ai'||r.mode==='reels';
+  const d={title:r.title,mode:MODE[r.mode]?r.mode:'steps',target:num(r.target),unit:r.unit,start:auto?0:num(r.start),due:okD(r.due)?r.due:'',after:r.after||''};if(g)return save(()=>db.doc('goals/'+id).update(d),'Сохранено');const n=db.collection('goals').doc();if(await save(()=>n.set(clean({...d,order:goals.length?Math.max(...goals.map(x=>x.order))+1:0})),'Цель поставлена','win'))act.show(n.id)},
+ async del(id){const g=G(id);if(await sheet('Удалить цель?',`<p class="f">«${esc(g.title)}» и все её записи исчезнут.</p>`,{ok:'Удалить'})){const l=mine(g),n=goals.filter(x=>x.after===id);open='';show('goals',1);save(()=>{db.doc('goals/'+id).delete();l.slice(0,400).forEach(x=>db.doc('goalLogs/'+x.id).delete());n.forEach(x=>db.doc('goals/'+x.id).update({after:''}))},'Цель удалена','expense')}},
+ step(id){const r=reels.find(x=>x.id===id),n=r.status==='idea'?'edit':SK[SK.indexOf(r.status)+1];save(()=>db.doc('reels/'+id).update({status:n,posted:n==='done'?today():''}),n==='done'?'Рилс выложен!':`Готово. Дальше: ${ST[n].toLowerCase()}`,n==='done'?'win':'income')},
+ async reel(id,b){const r=reels.find(x=>x.id===id),w=sheet(r?'Рилс':'Новый рилс',F('title','О чём',r?.title,'required maxlength="100" placeholder="Например, 3 ошибки при уходе за бородой"')+`<div class="f"><label for="i_hook">Первая фраза, чтобы не пролистнули</label><textarea id="i_hook" name="hook" maxlength="600" placeholder="Можно записать весь текст">${esc(r?.hook)}</textarea></div><div class="g2">`+F('date','Когда выложить',r?r.date:b?.dataset.d||'','type="date"')+SEL('status','Что сейчас',SK.map(k=>[k,{idea:'Идея',shoot:'Нужно снять',edit:'Монтаж',post:'Готов, выложить',done:'Выложен'}[k]]),r?.status||'idea')+'</div>'+SEL('topic','Тема',[['','Без темы'],...TOPICS.map(x=>[x,x])],r?.topic||'')+(r?.status==='done'?'<div class="g2">'+F('views','Просмотры',r.views||'',MON)+F('subs','Новые подписчики',r.subs||'',MON)+'</div>':'')+(r?'<button type="button" class="btn red wide" data-go="del">Удалить рилс</button>':''),{ok:r?'Сохранить':'Добавить'});
+  $('sB').onclick=e=>{if(e.target.closest('[data-go]'))shut('del',1)};const v=await w;$('sB').onclick=null;if(!v)return;if(v==='del')return save(()=>db.doc('reels/'+id).delete(),'Рилс удалён','expense');if(!v.title)return;const st=ST[v.status]?v.status:'idea',date=okD(v.date)?v.date:'';
+  const d={title:v.title,hook:v.hook,date,status:st,topic:v.topic,posted:st==='done'?r?.posted||(date&&date<=today()?date:today()):'',views:num(v.views??r?.views),subs:num(v.subs??r?.subs)};
+  save(()=>r?db.doc('reels/'+id).update(d):db.collection('reels').doc().set({...d,created:Date.now()}),r?'Сохранено':'Рилс добавлен')},
+ async norm(){const r=await sheet('План на неделю',`<p class="hint f">Поставь столько, сколько точно вытянешь даже в плохую неделю.</p>`+F('n','Рилсов в неделю',norm,'type="number" min="1" max="50" step="1" inputmode="numeric" required'),{ok:'Сохранить'});if(r)save(()=>db.doc('goalPrefs/main').set({norm:Math.min(50,Math.max(1,Math.round(num(r.n))))}),'План обновлён')},
+ spread(){const we=addD(week,6),a=today()>week?today():week,n=days(a,we)+1,inW=reels.filter(r=>r.status==='done'?r.posted>=week&&r.posted<=we:r.date>=week&&r.date<=we),busy=x=>inW.filter(r=>(r.status==='done'?r.posted:r.date)===x).length,cnt=norm-inW.length;if(cnt<=0)return;const ds=[...Array(n).keys()].map(i=>addD(a,i)),pick=[];
+  // evenly over the days that are left, empty days first
+  const empty=ds.filter(d=>!busy(d)),pool=empty.length>=cnt?empty:[...empty,...ds.filter(busy)];for(let i=0;i<cnt;i++)pick.push(pool.length>=cnt?pool[Math.floor(i*pool.length/cnt)]:pool[i%pool.length]);
+  save(()=>pick.forEach((d,i)=>{const t=TOPICS[(reels.length+i)%TOPICS.length];db.collection('reels').doc().set({title:'Рилс: '+t.toLowerCase(),hook:'',date:d,status:'idea',topic:t,posted:'',views:0,subs:0,created:Date.now()+i})}),'Расставил. Теперь впиши, о чём каждый.')},
+ save(){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify({app:'celi',v:1,docs:raw})],{type:'application/json'}));a.download='moi-celi-'+today()+'.json';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),60000);play('ok');toast('Копия сохранена в загрузках')},
+ load(){$('bF').value='';$('bF').click()}
+};
+// would starting x after this goal make a circle?
+const chain=(x,id)=>{for(let i=0;x&&i<50;i++){if(x.after===id)return true;x=G(x.after)}return false};
+$('bF').addEventListener('change',async e=>{const f=e.target.files[0];if(!f)return;let l;try{const d=JSON.parse(await f.text());l=Object.entries(d.docs);if(d.app!=='celi'||l.some(([p,v])=>!/^(goals|goalLogs|reels|goalPrefs)\/[^/]+$/.test(p)||!v||typeof v!=='object'))throw 0}catch(x){play('bad');return toast('Это не копия этого приложения')}
+ if(!await sheet('Загрузить копию?',`<p class="f">Записей: ${l.length}. Такие же записи заменятся теми, что в файле.</p>`,{ok:'Загрузить'}))return;for(let i=0;i<l.length;i+=400)if(!await save(()=>l.slice(i,i+400).forEach(([p,v])=>db.doc(p).set(v)),'Загружено'))return});
+document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(b&&ready&&!done)act[b.dataset.a](b.dataset.id,b)});
+
+/* a link can carry ready goals after the # sign: that part never leaves the phone */
+let gift=null;try{const h=location.hash.match(/^#start=([\w-]+)$/);if(h)gift=JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(h[1].replace(/-/g,'+').replace(/_/g,'/')),c=>c.charCodeAt(0))))}catch(e){}
+async function unpack(){const l=gift?.goals;gift=null;if(!Array.isArray(l)||!l.length)return;history.replaceState(null,'',location.pathname);const fresh=l.filter(x=>!goals.some(g=>g.title===x.title));if(!fresh.length)return toast('Эти цели уже добавлены');
+ const r=await sheet('Твои цели готовы',l.map((x,i)=>fresh.includes(x)?`<div class="row" style="display:block"><b>${i+1}. ${esc(x.title)}</b><div class="${x.mode==='set'?'g2':''}" style="margin-top:8px">${x.mode==='set'?F('s'+i,'Сколько сейчас','','type="number" min="0" step="any" inputmode="decimal" required'):''}${F('d'+i,'Срок, если есть',x.due||'','type="date"')}</div></div>`:'').join('')+'<div style="height:14px"></div>'+F('n','Рилсов в неделю',norm,'type="number" min="1" max="50" step="1" inputmode="numeric" required'),{ok:'Добавить всё',no:1});if(!r)return;
+ const ids=l.map(x=>goals.find(g=>g.title===x.title)?.id||''),refs=l.map((x,i)=>ids[i]?null:db.collection('goals').doc());refs.forEach((n,i)=>{if(n)ids[i]=n.id});
+ save(()=>{refs.forEach((n,i)=>{if(n)n.set(clean({...l[i],start:l[i].mode==='set'?r['s'+i]:0,due:r['d'+i],after:Number.isInteger(l[i].after)?ids[l[i].after]:'',order:goals.length+i,from:today()}))});db.doc('goalPrefs/main').set({norm:Math.min(50,Math.max(1,Math.round(num(r.n))))})},'Цели добавлены. Начни с первого дела.','win')}
+
+/* data */
+let raw={};
+const conv={goals:(id,x)=>({...clean(x),id,title:str(x.title)||'Цель',created:num(x.created)}),goalLogs:(id,x)=>({id,goal:str(x.goal),value:num(x.value),date:okD(x.date)?x.date:'1970-01-01',ts:num(x.ts)}),
+ reels:(id,x)=>({id,title:str(x.title)||'Рилс',hook:str(x.hook),date:str(x.date),status:ST[x.status]?x.status:'idea',topic:str(x.topic),posted:okD(x.posted)?x.posted:'',views:num(x.views),subs:num(x.subs),created:num(x.created)}),
+ aiMoney:(id,x)=>({type:x.type==='out'?'out':'in',sum:num(x.sum),date:okD(x.date)?x.date:'1970-01-01',kind:str(x.kind),client:str(x.client)}),goalPrefs:(id,x)=>num(x.norm)};
+const put={goals:v=>goals=v.sort((a,b)=>a.order-b.order||a.created-b.created),goalLogs:v=>logs=v.sort((a,b)=>b.date.localeCompare(a.date)||b.ts-a.ts),reels:v=>reels=v.sort((a,b)=>a.created-b.created),aiMoney:v=>money=v,goalPrefs:v=>norm=v[0]||4};
+async function start(){db=API.db;let r;try{r=await API.role(uid)}catch(e){return say('Нет связи с базой. Проверь интернет и открой приложение снова.')}
+ $('out').hidden=false;if(r!=='owner')return say('Это приложение открывается только владельцу.');
+ const wait=new Set(Object.keys(conv)),t=setTimeout(()=>say('Данные пока не загрузились. Проверь интернет, они появятся сами.'),10000);
+ for(const k of wait)db.collection(k).onSnapshot(s=>{if(k!=='aiMoney'){for(const p in raw)if(p.startsWith(k+'/'))delete raw[p];for(const d of s.docs)raw[k+'/'+d.id]=d.data()}put[k](s.docs.map(d=>conv[k](d.id,d.data())));
+  if(!s.metadata.fromCache&&wait.delete(k)&&!wait.size){clearTimeout(t);say('');ready=true;$('nav').hidden=false;show('home',1);render();unpack()}else if(ready)render()},()=>{clearTimeout(t);say('Данные не загрузились. Закрой приложение и открой снова.')})}
+$('login').addEventListener('submit',async e=>{e.preventDefault();$('lE').textContent='';try{await API.signIn($('lU').value,$('lP').value);$('lP').value='';play('win')}catch(x){play('bad');$('lE').textContent=x.code==='auth/network-request-failed'?'Нет интернета':x.code==='auth/too-many-requests'?'Слишком много попыток. Подожди несколько минут.':'Неверный email или пароль'}});
+$('out').onclick=async()=>{if(await sheet('Выйти?','<p class="f">Ты выйдешь и из BIOMEN на этом телефоне: вход у них общий.</p>',{ok:'Выйти'}))API.signOut()};
+if('serviceWorker'in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
+API.onUser(u=>{$('login').hidden=!!u;if(u){uid=u.uid;say('Загружаю…');start()}else say('')});
+}
+</script>
+</body>
+</html>
